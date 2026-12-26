@@ -2,10 +2,8 @@
 
 ## Stack y dependencias
 - **Runtime / Bundler:** Node.js + Vite.
-- **UI:** React (componentes funcionales + hooks).
+- **UI:** HTML/CSS nativo.
 - **Estilos:** CSS puro con variables (`styles/`). **No** usar Tailwind ni librerías de CSS-in-JS salvo orden explícita.
-- **Iconos y animación:** `lucide-react` y `framer-motion`.
-  - *Nota:* Si usas `lucide-react`, evita iconos de marca deprecados (como `Github`); prefiere iconos genéricos (`Code2`, `Globe`, `ExternalLink`).
 
 ## Arquitectura del proyecto
 - `src/components/` → Componentes visuales reutilizables y secciones del portafolio.

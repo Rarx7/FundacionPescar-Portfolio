@@ -1,0 +1,26 @@
+/* Variables globales del sitio (:root).
+   Cambiar un valor aquí actualiza automáticamente toda la página. */
+
+:root {
+  /* Paleta base */
+  --bg-body: #f1f5f9;      /* Fondo principal blanco grisáceo */
+  --bg-panel: #ffffff;     /* Paneles, tarjetas y navbar */
+  --border: #e2e8f0;       /* Bordes sutiles */
+
+  /* Textos */
+  --text-main: #0f172a;    /* Títulos y texto principal */
+  --text-muted: #475569;   /* Descripciones y texto secundario */
+
+  /* Acentos azules */
+  --accent: #2563eb;       /* Botones principales, enlaces activos */
+  --accent-hover: #1d4ed8; /* Hover sobre botones azules */
+  --accent-soft: #eff6ff;  /* Fondo azul suave para badges/etiquetas */
+  --accent-border: #bfdbfe;
+
+  /* Tipografía y layout */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --max-width: 1040px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
