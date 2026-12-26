@@ -2,7 +2,7 @@
 // Edita este archivo para personalizar tu información sin tocar el diseño ni la lógica.
 
 export const portfolioData = {
-  brand: 'Tu Nombre',
+  brand: 'Ramiro Mouro',
   navLinks: [
     { label: 'Sobre mí', href: '#sobre-mi' },
     { label: 'Proyectos', href: '#proyectos' },
@@ -10,7 +10,7 @@ export const portfolioData = {
   ],
   about: {
     badge: 'Disponible para oportunidades',
-    title: 'Hola, soy Tu Nombre',
+    title: 'Hola, soy Ramiro Mouro',
     subtitle: 'Desarrollador Web en formación',
     description:
       'Estoy dando mis primeros pasos en el desarrollo frontend construyendo sitios claros, rápidos y adaptables a cualquier pantalla con HTML, CSS y JavaScript vanilla.',
@@ -18,18 +18,18 @@ export const portfolioData = {
   },
   projects: [
     {
-      title: 'Proyecto 1 — Landing Page',
+      title: 'Proyecto 1 — Provisorio',
       description:
-        'Página de presentación responsiva enfocada en buena lectura, jerarquía visual y navegación sencilla.',
-      tags: ['HTML', 'CSS'],
+        'Descripcion de proyecto...',
+      tags: ['Herramienta1', 'Lenguaje1'],
       demoUrl: '#',
       repoUrl: '#',
     },
     {
-      title: 'Proyecto 2 — Lista de Tareas',
+      title: 'Proyecto 2 — Provisorio',
       description:
-        'Aplicación simple para agregar, marcar y eliminar tareas usando manipulación del DOM con JavaScript.',
-      tags: ['JavaScript', 'DOM'],
+        'Descripcion de proyecto...',
+      tags: ['Herramienta2', 'Lenguaje2'],
       demoUrl: '#',
       repoUrl: '#',
     },
