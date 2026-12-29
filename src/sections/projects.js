@@ -8,6 +8,14 @@ export function renderProjects(projects) {
         .map((tag) => `<li class="badge">${tag}</li>`)
         .join('');
 
+      const linksHtml =
+        project.demoUrl || project.repoUrl
+          ? `<div class="project-links">
+              ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Ver demo</a>` : ''}
+              ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">Ver código</a>` : ''}
+            </div>`
+          : '';
+
       return `
         <article class="panel project-card">
           <h3>${project.title}</h3>
@@ -15,10 +23,7 @@ export function renderProjects(projects) {
           <ul class="project-tags" aria-label="Tecnologías usadas">
             ${tagsHtml}
           </ul>
-          <div class="project-links">
-            <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Ver demo</a>
-            <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">Ver código</a>
-          </div>
+          ${linksHtml}
         </article>
       `;
     })

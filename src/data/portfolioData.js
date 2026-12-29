@@ -37,40 +37,32 @@ export const portfolioData = {
       description:
         'Videojuego de aventura (proyecto final). IA de enemigos con Hierarchical Task Networks (HTN) en Unity y C#, desarrollo de audio, tutorial, diálogos, diseño de niveles y sistemas de gameplay.',
       tags: ['Unity', 'C#', 'HTN', 'Gameplay'],
-      demoUrl: '#', // Reemplazar con el link de la demo cuando esté disponible
-      repoUrl: 'https://github.com/Rarx7',
     },
     {
       title: 'Back In The Woods',
       description:
         'Videojuego de terror 2.5D (proyecto intermedio). Arquitectura de movimiento e IA con máquinas de estados finitos (FSM), mecánicas físicas, audio, interacción, diálogos, niveles/puzzles y música original.',
       tags: ['FSM', 'IA', 'Puzzles', 'Audio'],
-      demoUrl: '#',
-      repoUrl: 'https://github.com/Rarx7',
     },
     {
       title: 'Haters Hunter',
       description:
         'Proyecto de simulación y puzzles (proyecto intermedio). Lectura y selección aleatoria de datos desde JSON y Excel, integrando un parser desarrollado con el equipo.',
       tags: ['JSON', 'Excel', 'Parser', 'Simulación'],
-      demoUrl: '#',
-      repoUrl: 'https://github.com/Rarx7',
     },
     {
       title: 'Blockbuster',
       description:
         'Videojuego arcade para Android (proyecto intermedio). Lógica de bloques, sonido, mecánicas centrales y efectos visuales (Trails).',
       tags: ['Android', 'Arcade', 'Trails'],
-      demoUrl: '#',
-      repoUrl: 'https://github.com/Rarx7',
     },
     {
       title: 'Portafolio Personal',
       description:
         'Este sitio web, desarrollado desde cero con HTML, CSS y JavaScript vanilla organizado en módulos ES con Vite, sin librerías externas.',
       tags: ['HTML', 'CSS', 'JavaScript', 'Vite'],
-      demoUrl: 'https://ramiro-mouro.netlify.app',
-      repoUrl: 'https://github.com/Rarx7',
+      demoUrl: 'https://mouroramiro-portfolio.netlify.app/',
+      repoUrl: 'https://github.com/Rarx7/FundacionPescar-Portfolio',
     },
   ],
   contact: {
