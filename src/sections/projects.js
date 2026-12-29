@@ -32,7 +32,7 @@ export function renderProjects(projects) {
   return `
     <section id="proyectos" class="container">
       <h2 class="section-title">Proyectos</h2>
-      <p class="section-subtitle">Algunos trabajos provisorios para probar la estructura de tarjetas.</p>
+      <p class="section-subtitle">Algunos de los proyectos que realicé durante mi camino como estudiante de sistemas y de programador de videojuegos</p>
       <div class="projects-grid">
         ${cardsHtml}
       </div>
