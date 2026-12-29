@@ -1,4 +1,4 @@
-// Sección 4: Contacto (links + formulario visual simulado).
+// Sección 4: Contacto (links + formulario conectado a Netlify Forms).
 
 export function renderContact(contact) {
   const linksHtml = contact.links
@@ -19,7 +19,19 @@ export function renderContact(contact) {
           </div>
         </div>
 
-        <form id="contact-form" class="contact-form">
+        <form
+          id="contact-form"
+          name="contacto"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="contact-form"
+        >
+          <input type="hidden" name="form-name" value="contacto" />
+          <p hidden>
+            <label>No llenar este campo: <input name="bot-field" /></label>
+          </p>
+
           <div class="form-group">
             <label for="contact-name">Nombre</label>
             <input id="contact-name" name="name" type="text" placeholder="Tu nombre" required />
@@ -43,18 +55,45 @@ export function renderContact(contact) {
   `;
 }
 
-// Conecta el evento "submit" del formulario visual (sin backend todavía).
+// Conecta el evento "submit" con Netlify Forms usando fetch (sin recargar la página).
 export function setupContactForm() {
   const form = document.querySelector('#contact-form');
   const feedback = document.querySelector('#form-feedback');
+  const submitButton = form?.querySelector('button[type="submit"]');
 
-  if (!form || !feedback) return;
+  if (!form || !feedback || !submitButton) return;
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault(); // Evita que la página se recargue
-    feedback.textContent =
-      'Gracias por tu mensaje. Por ahora el formulario es solo visual (envío simulado).';
-    feedback.hidden = false;
-    form.reset();
+
+    const formData = new FormData(form);
+    submitButton.disabled = true;
+    submitButton.textContent = 'Enviando...';
+    feedback.hidden = true;
+    feedback.classList.remove('form-feedback-error');
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error en la respuesta del servidor');
+      }
+
+      feedback.textContent = '¡Mensaje enviado! Gracias por escribirme, te responderé pronto.';
+      feedback.hidden = false;
+      form.reset();
+    } catch {
+      feedback.textContent =
+        'No se pudo enviar el mensaje. Asegúrate de estar probándolo en la versión publicada en Netlify.';
+      feedback.classList.add('form-feedback-error');
+      feedback.hidden = false;
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Enviar mensaje';
+    }
   });
 }
