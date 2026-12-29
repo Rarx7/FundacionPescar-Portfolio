@@ -61,8 +61,6 @@ export const portfolioData = {
       description:
         'Este sitio web, desarrollado desde cero con HTML, CSS y JavaScript vanilla organizado en módulos ES con Vite, sin librerías externas.',
       tags: ['HTML', 'CSS', 'JavaScript', 'Vite'],
-      demoUrl: 'https://mouroramiro-portfolio.netlify.app/',
-      repoUrl: 'https://github.com/Rarx7/FundacionPescar-Portfolio',
     },
   ],
   contact: {
