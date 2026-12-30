@@ -5,17 +5,26 @@
 export function renderProjects(projects) {
   const cardsHtml = projects
     .map((project) => {
-      const mediaHtml = project.coverGif
-        ? `<img src="${project.coverGif}" alt="Vista previa de ${project.title}" class="project-gif" loading="lazy" />`
-        : `<div class="gif-placeholder" aria-hidden="true"><span>GIF placeholder</span></div>`;
+      const hasMedia = project.showMedia !== false;
+      const mediaHtml = hasMedia
+        ? `<div class="project-media">
+            ${
+              project.coverGif
+                ? `<img src="${project.coverGif}" alt="Vista previa de ${project.title}" class="project-gif" loading="lazy" />`
+                : `<div class="gif-placeholder" aria-hidden="true"><span>GIF placeholder</span></div>`
+            }
+          </div>`
+        : '';
+
+      const descHtml = hasMedia
+        ? `<p class="project-short-desc">${project.shortDescription}</p>`
+        : `<p class="project-full-desc">${project.description}</p>`;
 
       return `
         <a href="#proyecto/${project.id}" class="panel project-card project-card-link">
-          <div class="project-media">
-            ${mediaHtml}
-          </div>
+          ${mediaHtml}
           <h3>${project.title}</h3>
-          <p class="project-short-desc">${project.shortDescription}</p>
+          ${descHtml}
           <span class="project-card-cta">Ver detalle →</span>
         </a>
       `;

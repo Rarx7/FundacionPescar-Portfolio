@@ -368,6 +368,12 @@ main > section:nth-child(5) {
   text-overflow: ellipsis;
 }
 
+.project-full-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 .project-card-cta {
   font-size: 0.88rem;
   font-weight: 600;

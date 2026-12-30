@@ -180,7 +180,8 @@ export const portfolioData = {
         'Contar con un portafolio claro, rápido y fácil de actualizar sin depender de frameworks complejos.',
       solution:
         'Construí una arquitectura modular con datos centralizados en portfolioData.js, variables CSS, animaciones nativas, formulario con Formspree y navegación por hash.',
-      coverGif: '',
+      showMedia: false,
+      gifs: [],
     },
   ],
 
