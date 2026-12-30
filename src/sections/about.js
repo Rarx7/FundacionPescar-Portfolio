@@ -7,13 +7,20 @@ function renderTimelineItems(items) {
         ? `<ul class="timeline-details">${item.details.map((d) => `<li>${d}</li>`).join('')}</ul>`
         : '';
 
+      const downloadHtml = item.fileUrl
+        ? `<a href="${item.fileUrl}" class="btn btn-secondary btn-xs" download>Descargar PDF</a>`
+        : '';
+
       return `
         <li class="timeline-item">
           <div class="timeline-header">
             <h4>${item.title}</h4>
             <span class="badge">${item.period}</span>
           </div>
-          <p class="timeline-institution">${item.institution}</p>
+          <div class="timeline-meta">
+            <p class="timeline-institution">${item.institution}</p>
+            ${downloadHtml}
+          </div>
           ${detailsHtml}
         </li>
       `;
@@ -41,8 +48,10 @@ export function renderAbout(about) {
             <ul class="timeline-list">
               ${renderTimelineItems(about.certifications)}
             </ul>
+          </div>
 
-            <h3 class="about-subheading">Experiencia</h3>
+          <div class="about-block about-block-full">
+            <h3>Experiencia</h3>
             <ul class="timeline-list">
               ${renderTimelineItems(about.experience)}
             </ul>

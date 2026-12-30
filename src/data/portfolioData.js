@@ -52,6 +52,7 @@ export const portfolioData = {
         title: 'Certificado de Inglés C1',
         institution: 'EF SET',
         period: 'Certificado',
+        fileUrl: '/certificates/EF-SET-C1.pdf', // Coloca tu PDF en public/certificates/
       },
     ],
     experience: [
