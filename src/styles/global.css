@@ -396,6 +396,71 @@ main > section:nth-child(5) {
   text-decoration: underline;
 }
 
+/* ===== Vista de detalle de proyecto ===== */
+.detail-back {
+  margin-bottom: 1.25rem;
+}
+
+.detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  border-top: 4px solid var(--accent);
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.detail-title {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.detail-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.detail-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.detail-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.detail-block {
+  background-color: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+}
+
+.detail-block h2 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.detail-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
 /* ===== Contacto ===== */
 .contact-layout {
   display: grid;
@@ -497,6 +562,26 @@ main > section:nth-child(5) {
 
   .projects-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .detail-title {
+    font-size: 2.35rem;
+  }
+
+  .detail-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-gallery-single {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-block-full {
+    grid-column: 1 / -1;
   }
 
   .contact-layout {
