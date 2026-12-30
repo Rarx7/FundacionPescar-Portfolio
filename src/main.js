@@ -27,4 +27,4 @@ app.innerHTML = `
 `;
 
 // Activamos el comportamiento del formulario luego de insertarlo en el DOM.
-setupContactForm();
+setupContactForm(portfolioData.contact.formEndpoint);

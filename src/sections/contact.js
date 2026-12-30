@@ -1,4 +1,4 @@
-// Sección 4: Contacto (links + formulario conectado a Netlify Forms).
+// Sección 4: Contacto (links + formulario conectado a Formspree).
 
 export function renderContact(contact) {
   const linksHtml = contact.links
@@ -21,17 +21,10 @@ export function renderContact(contact) {
 
         <form
           id="contact-form"
-          name="contacto"
+          action="${contact.formEndpoint}"
           method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
           class="contact-form"
         >
-          <input type="hidden" name="form-name" value="contacto" />
-          <p hidden>
-            <label>No llenar este campo: <input name="bot-field" /></label>
-          </p>
-
           <div class="form-group">
             <label for="contact-name">Nombre</label>
             <input id="contact-name" name="name" type="text" placeholder="Tu nombre" required />
@@ -55,8 +48,8 @@ export function renderContact(contact) {
   `;
 }
 
-// Conecta el evento "submit" con Netlify Forms usando fetch (sin recargar la página).
-export function setupContactForm() {
+// Conecta el evento "submit" con Formspree usando fetch (sin recargar la página).
+export function setupContactForm(formEndpoint) {
   const form = document.querySelector('#contact-form');
   const feedback = document.querySelector('#form-feedback');
   const submitButton = form?.querySelector('button[type="submit"]');
@@ -66,6 +59,14 @@ export function setupContactForm() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault(); // Evita que la página se recargue
 
+    if (!formEndpoint || formEndpoint.includes('TU_FORM_ID')) {
+      feedback.textContent =
+        'Falta configurar tu endpoint de Formspree en src/data/portfolioData.js.';
+      feedback.classList.add('form-feedback-error');
+      feedback.hidden = false;
+      return;
+    }
+
     const formData = new FormData(form);
     submitButton.disabled = true;
     submitButton.textContent = 'Enviando...';
@@ -73,22 +74,26 @@ export function setupContactForm() {
     feedback.classList.remove('form-feedback-error');
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch(formEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString(),
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
       });
 
       if (!response.ok) {
-        throw new Error('Error en la respuesta del servidor');
+        const data = await response.json().catch(() => null);
+        const errorMsg = data?.errors?.map((err) => err.message).join(', ');
+        throw new Error(errorMsg || 'No se pudo enviar el mensaje.');
       }
 
       feedback.textContent = '¡Mensaje enviado! Gracias por escribirme, te responderé pronto.';
       feedback.hidden = false;
       form.reset();
-    } catch {
+    } catch (error) {
       feedback.textContent =
-        'No se pudo enviar el mensaje. Asegúrate de estar probándolo en la versión publicada en Netlify.';
+        error.message || 'Ocurrió un error al enviar el mensaje. Intenta nuevamente.';
       feedback.classList.add('form-feedback-error');
       feedback.hidden = false;
     } finally {

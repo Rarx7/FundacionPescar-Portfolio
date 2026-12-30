@@ -67,6 +67,8 @@ export const portfolioData = {
     title: 'Contacto',
     description:
       '¿Tienes una consulta, propuesta o quieres conectar? Puedes escribirme por cualquiera de estos medios o usar el formulario.',
+    // Reemplaza TU_FORM_ID con el ID que te da Formspree al crear el formulario
+    formEndpoint: 'https://formspree.io/f/TU_FORM_ID',
     links: [
       { label: 'Email', href: 'mailto:rarmouro@gmail.com' },
       { label: 'GitHub', href: 'https://github.com/Rarx7' },
