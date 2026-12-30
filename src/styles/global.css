@@ -50,7 +50,22 @@ a {
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.16);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
 }
 
 .btn-primary {
@@ -133,6 +148,18 @@ main {
   padding: 2.5rem 0 3.5rem;
 }
 
+main > section {
+  animation: fadeSlideUp 0.45s ease-out both;
+}
+
+main > section:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+main > section:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
 .section-title {
   font-size: 1.6rem;
   margin-bottom: 0.5rem;
@@ -192,6 +219,13 @@ main {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  border-color: var(--accent-border);
 }
 
 .project-card h3 {
@@ -322,5 +356,39 @@ main {
   .contact-layout {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+}
+
+/* ===== Animaciones nativas ===== */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  main > section {
+    animation: none;
+  }
+
+  .btn,
+  .project-card {
+    transition: none;
+  }
+
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled),
+  .project-card:hover {
+    transform: none;
   }
 }
