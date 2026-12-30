@@ -107,10 +107,11 @@ export const portfolioData = {
         'Crear enemigos con comportamientos tácticos variados y coherentes sin volver rígida ni difícil de mantener la lógica de IA.',
       solution:
         'Implementé IA con Hierarchical Task Networks (HTN) en Unity y C#, junto con los sistemas de audio, tutorial, diálogos, diseño de niveles y mecánicas centrales.',
-      coverGif: '', // Ej: '/gifs/arrange-cover.gif'
+      coverGif: 'public/gifs/arrange1.gif',
       gifs: [
-        { src: '', alt: 'Demo principal de Arrange the Heaven' },
-        { src: '', alt: 'IA de enemigos con HTN' },
+        { src: 'public/gifs/arrange1.gif', alt: 'Demo principal de Arrange the Heaven' },
+        { src: 'public/gifs/arrange2.gif' },
+        { src: 'public/gifs/arrange3.gif' },
       ],
     },
     {
@@ -125,10 +126,11 @@ export const portfolioData = {
         'Lograr transiciones limpias entre estados de movimiento e IA mientras se integraban puzzles físicos y ambientación sonora en un entorno 2.5D.',
       solution:
         'Estructuré el movimiento y la IA con máquinas de estados finitos (FSM), e integré mecánicas físicas, diálogos, interacción, puzzles y música original.',
-      coverGif: '',
+      coverGif: 'public/gifs/back1.gif',
       gifs: [
-        { src: '', alt: 'Gameplay de Back In The Woods' },
-        { src: '', alt: 'Sistema de puzzles e interacción' },
+        { src: 'public/gifs/back2.gif', alt: 'Gameplay de Back In The Woods' },
+        { src: 'public/gifs/back3.gif' },
+        { src: 'public/gifs/back4.gif' },
       ],
     },
     {
@@ -143,9 +145,9 @@ export const portfolioData = {
         'Manejar gran variedad de casos y textos sin hardcodear todo manualmente dentro del código del juego.',
       solution:
         'Implementé la lectura y selección aleatoria de datos desde archivos JSON y Excel, integrando un parser construido junto al equipo.',
-      coverGif: '',
+      coverGif: 'public/gifs/haters.gif',
       gifs: [
-        { src: '', alt: 'Vista general de Haters Hunter' },
+        { src: 'public/gifs/haters.gif', alt: 'Vista general de Haters Hunter' },
       ],
     },
     {
@@ -160,9 +162,10 @@ export const portfolioData = {
         'Ofrecer una experiencia arcade fluida y visualmente clara en dispositivos Android con controles simples.',
       solution:
         'Programé la lógica de bloques, el sistema de sonido, las mecánicas centrales y efectos visuales de estela (Trails) para dar mejor feedback al jugador.',
-      coverGif: '',
+      coverGif: 'public/gifs/arkanoid1.gif',
       gifs: [
-        { src: '', alt: 'Gameplay de Blockbuster en Android' },
+        { src: 'public/gifs/arkanoid1.gif', alt: 'Gameplay de Blockbuster en Android' },
+        { src: 'public/gifs/arkanoid1.gif' },
       ],
     },
     {
@@ -178,9 +181,6 @@ export const portfolioData = {
       solution:
         'Construí una arquitectura modular con datos centralizados en portfolioData.js, variables CSS, animaciones nativas, formulario con Formspree y navegación por hash.',
       coverGif: '',
-      gifs: [
-        { src: '', alt: 'Recorrido por el portafolio personal' },
-      ],
     },
   ],
 
