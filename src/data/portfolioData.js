@@ -23,29 +23,8 @@ export const portfolioData = {
 
   // Sección 2: Sobre mí general + Formación académica y certificaciones
   about: {
-    // Campos temporales para mantener compatibilidad hasta completar la Etapa 2
-    badge: 'José Mármol, Buenos Aires · Disponible para oportunidades',
-    title: 'Hola, soy Ramiro Mouro',
-    subtitle: 'Diseñador y Programador de Simuladores Virtuales',
     description:
       'Diseñador y Programador de Simuladores Virtuales y estudiante de la Licenciatura en Sistemas (UNLa), con interés en desarrollarme en IT y Sistemas. Cuento con conocimientos de programación orientada a objetos, arquitectura de sistemas y experiencia en soporte técnico freelance y proyectos con Unity.',
-    skills: [
-      'C#',
-      'C++',
-      'Python',
-      'JavaScript',
-      'SQL',
-      'GDScript',
-      'Unity',
-      'Godot',
-      'Git',
-      'GitHub',
-      'JSON',
-      'POO',
-      'Arquitectura limpia',
-      'Soporte IT',
-    ],
-    // Nuevos datos para la sección "Sobre mí" separada
     education: [
       {
         title: 'Licenciatura en Sistemas',

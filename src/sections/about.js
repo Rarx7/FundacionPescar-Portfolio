@@ -1,27 +1,52 @@
-// Sección 2: Quién soy y qué hago (Hero / Sobre mí).
+// Sección 2: Sobre mí general + formación académica, cursos/certificaciones y experiencia.
+
+function renderTimelineItems(items) {
+  return items
+    .map((item) => {
+      const detailsHtml = item.details?.length
+        ? `<ul class="timeline-details">${item.details.map((d) => `<li>${d}</li>`).join('')}</ul>`
+        : '';
+
+      return `
+        <li class="timeline-item">
+          <div class="timeline-header">
+            <h4>${item.title}</h4>
+            <span class="badge">${item.period}</span>
+          </div>
+          <p class="timeline-institution">${item.institution}</p>
+          ${detailsHtml}
+        </li>
+      `;
+    })
+    .join('');
+}
 
 export function renderAbout(about) {
-  const skillsHtml = about.skills
-    .map((skill) => `<li class="badge">${skill}</li>`)
-    .join('');
-
   return `
     <section id="sobre-mi" class="container">
-      <div class="panel about-panel">
-        <div>
-          <span class="badge">${about.badge}</span>
-        </div>
-        <div>
-          <h1 class="about-title">${about.title}</h1>
-          <p class="about-role">${about.subtitle}</p>
-        </div>
+      <h2 class="section-title">Sobre mí</h2>
+      <div class="panel about-general">
         <p class="about-description">${about.description}</p>
-        <ul class="skills-list" aria-label="Tecnologías y herramientas">
-          ${skillsHtml}
-        </ul>
-        <div class="about-actions">
-          <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-          <a href="#contacto" class="btn btn-secondary">Contactarme</a>
+
+        <div class="about-details-grid">
+          <div class="about-block">
+            <h3>Formación académica</h3>
+            <ul class="timeline-list">
+              ${renderTimelineItems(about.education)}
+            </ul>
+          </div>
+
+          <div class="about-block">
+            <h3>Cursos y certificaciones</h3>
+            <ul class="timeline-list">
+              ${renderTimelineItems(about.certifications)}
+            </ul>
+
+            <h3 class="about-subheading">Experiencia</h3>
+            <ul class="timeline-list">
+              ${renderTimelineItems(about.experience)}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

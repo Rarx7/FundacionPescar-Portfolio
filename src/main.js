@@ -6,7 +6,9 @@ import './styles/global.css';
 
 import { portfolioData } from './data/portfolioData.js';
 import { renderNavbar } from './sections/navbar.js';
+import { renderIntro } from './sections/intro.js';
 import { renderAbout } from './sections/about.js';
+import { renderSkills } from './sections/skills.js';
 import { renderProjects } from './sections/projects.js';
 import { renderContact, setupContactForm } from './sections/contact.js';
 
@@ -15,7 +17,9 @@ const app = document.querySelector('#app');
 app.innerHTML = `
   ${renderNavbar(portfolioData.brand, portfolioData.navLinks)}
   <main>
+    ${renderIntro(portfolioData.intro)}
     ${renderAbout(portfolioData.about)}
+    ${renderSkills(portfolioData.skillGroups)}
     ${renderProjects(portfolioData.projects)}
     ${renderContact(portfolioData.contact)}
   </main>

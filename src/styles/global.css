@@ -160,6 +160,14 @@ main > section:nth-child(3) {
   animation-delay: 0.16s;
 }
 
+main > section:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+main > section:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
 .section-title {
   font-size: 1.6rem;
   margin-bottom: 0.5rem;
@@ -206,6 +214,90 @@ main > section:nth-child(3) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* ===== Sobre mí general (Formación, Cursos, Experiencia) ===== */
+.about-general {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.about-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-block h3 {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.about-subheading {
+  margin-top: 1.5rem;
+}
+
+.timeline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timeline-item {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent-border);
+}
+
+.timeline-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.timeline-header h4 {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.timeline-institution {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.timeline-details {
+  margin-top: 0.45rem;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* ===== Skills ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skill-group h3 {
+  font-size: 1.05rem;
+  color: var(--text-main);
 }
 
 /* ===== Proyectos ===== */
@@ -347,6 +439,15 @@ main > section:nth-child(3) {
 
   .about-title {
     font-size: 2.5rem;
+  }
+
+  .about-details-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .projects-grid {

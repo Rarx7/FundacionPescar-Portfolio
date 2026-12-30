@@ -9,7 +9,7 @@ export function renderNavbar(brand, navLinks) {
   return `
     <header class="navbar">
       <div class="container navbar-inner">
-        <a href="#sobre-mi" class="navbar-brand">${brand}</a>
+        <a href="#inicio" class="navbar-brand">${brand}</a>
         <nav aria-label="Navegación principal">
           <ul class="navbar-links">
             ${linksHtml}
