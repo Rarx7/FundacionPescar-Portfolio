@@ -1,30 +1,23 @@
-// Sección 3: Proyectos.
-// Genera una tarjeta blanca por cada objeto dentro de portfolioData.projects.
+// Sección 4: Proyectos (vista principal).
+// Cada tarjeta muestra un GIF (o placeholder), título y una descripción de 1 renglón.
+// Al hacer clic navega a #proyecto/<id>, donde se muestra el detalle completo.
 
 export function renderProjects(projects) {
   const cardsHtml = projects
     .map((project) => {
-      const tagsHtml = project.tags
-        .map((tag) => `<li class="badge">${tag}</li>`)
-        .join('');
-
-      const linksHtml =
-        project.demoUrl || project.repoUrl
-          ? `<div class="project-links">
-              ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Ver demo</a>` : ''}
-              ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">Ver código</a>` : ''}
-            </div>`
-          : '';
+      const mediaHtml = project.coverGif
+        ? `<img src="${project.coverGif}" alt="Vista previa de ${project.title}" class="project-gif" loading="lazy" />`
+        : `<div class="gif-placeholder" aria-hidden="true"><span>GIF placeholder</span></div>`;
 
       return `
-        <article class="panel project-card">
+        <a href="#proyecto/${project.id}" class="panel project-card project-card-link">
+          <div class="project-media">
+            ${mediaHtml}
+          </div>
           <h3>${project.title}</h3>
-          <p>${project.description}</p>
-          <ul class="project-tags" aria-label="Tecnologías usadas">
-            ${tagsHtml}
-          </ul>
-          ${linksHtml}
-        </article>
+          <p class="project-short-desc">${project.shortDescription}</p>
+          <span class="project-card-cta">Ver detalle →</span>
+        </a>
       `;
     })
     .join('');
@@ -32,7 +25,7 @@ export function renderProjects(projects) {
   return `
     <section id="proyectos" class="container">
       <h2 class="section-title">Proyectos</h2>
-      <p class="section-subtitle">Algunos de los proyectos que realicé durante mi camino como estudiante de sistemas y de programador de videojuegos</p>
+      <p class="section-subtitle">Haz clic en cualquier tarjeta para ver el detalle, galería y tecnologías.</p>
       <div class="projects-grid">
         ${cardsHtml}
       </div>
