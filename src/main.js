@@ -18,7 +18,7 @@ const app = document.querySelector('#app');
 
 function renderHome() {
   app.innerHTML = `
-    ${renderNavbar(portfolioData.brand, portfolioData.navLinks)}
+    ${renderNavbar(portfolioData.brand)}
     <main>
       ${renderIntro(portfolioData.intro)}
       ${renderAbout(portfolioData.about)}
@@ -40,7 +40,7 @@ function renderDetail(projectId) {
   const project = portfolioData.projects.find((item) => item.id === projectId);
 
   app.innerHTML = `
-    ${renderNavbar(portfolioData.brand, portfolioData.navLinks)}
+    ${renderNavbar(portfolioData.brand)}
     <main>
       ${renderProjectDetail(project)}
     </main>

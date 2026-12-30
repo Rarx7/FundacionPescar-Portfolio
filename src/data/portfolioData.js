@@ -4,12 +4,6 @@
 
 export const portfolioData = {
   brand: 'Ramiro Mouro',
-  navLinks: [
-    { label: 'Sobre mí', href: '#sobre-mi' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Proyectos', href: '#proyectos' },
-    { label: 'Contacto', href: '#contacto' },
-  ],
 
   // Sección 1: Introducción (Hero)
   intro: {
