@@ -59,7 +59,7 @@ export function setupContactForm(formEndpoint) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault(); // Evita que la página se recargue
 
-    if (!formEndpoint || formEndpoint.includes('TU_FORM_ID')) {
+    if (!formEndpoint || !formEndpoint.includes('xgaydjae')) {
       feedback.textContent =
         'Falta configurar tu endpoint de Formspree en src/data/portfolioData.js.';
       feedback.classList.add('form-feedback-error');
