@@ -2,6 +2,10 @@
 // Edita este archivo para actualizar tu información, agregar/quitar GIFs o proyectos
 // sin tener que tocar la lógica ni el diseño de las secciones.
 
+// Resuelve rutas de archivos dentro de public/ respetando el `base` de Vite
+// (funciona tanto en npm run dev como en GitHub Pages).
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const portfolioData = {
   brand: 'Ramiro Mouro',
 
@@ -12,7 +16,7 @@ export const portfolioData = {
     subtitle: 'Diseñador y Programador de Simuladores Virtuales',
     shortBio:
       'Estudiante de la Licenciatura en Sistemas (UNLa), enfocado en desarrollo de software, sistemas e IT.',
-    cvUrl: '/cv/Ramiro-Mouro-CV.pdf', // Coloca tu PDF en public/cv/Ramiro-Mouro-CV.pdf
+    cvUrl: asset('cv/Ramiro-Mouro-CV.pdf'), // Coloca tu PDF en public/cv/Ramiro-Mouro-CV.pdf
   },
 
   // Sección 2: Sobre mí general + Formación académica y certificaciones
@@ -46,7 +50,7 @@ export const portfolioData = {
         title: 'Certificado de Inglés C1',
         institution: 'EF SET',
         period: 'Certificado',
-        fileUrl: '/certificates/EF-SET-C1.pdf', // Coloca tu PDF en public/certificates/
+        fileUrl: asset('certificates/EF-SET-C1.pdf'), // Coloca tu PDF en public/certificates/
       },
     ],
     experience: [
@@ -102,11 +106,11 @@ export const portfolioData = {
         'Crear enemigos con comportamientos tácticos variados y coherentes sin volver rígida ni difícil de mantener la lógica de IA.',
       solution:
         'Implementé IA con Hierarchical Task Networks (HTN) en Unity y C#, junto con los sistemas de audio, tutorial, diálogos, diseño de niveles y mecánicas centrales.',
-      coverGif: 'public/gifs/arrange1.gif',
+      coverGif: asset('gifs/arrange1.gif'),
       gifs: [
-        { src: 'public/gifs/arrange1.gif', alt: 'Demo principal de Arrange the Heaven' },
-        { src: 'public/gifs/arrange2.gif' },
-        { src: 'public/gifs/arrange3.gif' },
+        { src: asset('gifs/arrange1.gif'), alt: 'Demo principal de Arrange the Heaven' },
+        { src: asset('gifs/arrange2.gif') },
+        { src: asset('gifs/arrange3.gif') },
       ],
     },
     {
@@ -121,11 +125,11 @@ export const portfolioData = {
         'Lograr transiciones limpias entre estados de movimiento e IA mientras se integraban puzzles físicos y ambientación sonora en un entorno 2.5D.',
       solution:
         'Estructuré el movimiento y la IA con máquinas de estados finitos (FSM), e integré mecánicas físicas, diálogos, interacción, puzzles y música original.',
-      coverGif: 'public/gifs/back1.gif',
+      coverGif: asset('gifs/back1.gif'),
       gifs: [
-        { src: 'public/gifs/back2.gif', alt: 'Gameplay de Back In The Woods' },
-        { src: 'public/gifs/back3.gif' },
-        { src: 'public/gifs/back4.gif' },
+        { src: asset('gifs/back2.gif'), alt: 'Gameplay de Back In The Woods' },
+        { src: asset('gifs/back3.gif') },
+        { src: asset('gifs/back4.gif') },
       ],
     },
     {
@@ -140,9 +144,9 @@ export const portfolioData = {
         'Manejar gran variedad de casos y textos sin hardcodear todo manualmente dentro del código del juego.',
       solution:
         'Implementé la lectura y selección aleatoria de datos desde archivos JSON y Excel, integrando un parser construido junto al equipo.',
-      coverGif: 'public/gifs/haters.gif',
+      coverGif: asset('gifs/haters.gif'),
       gifs: [
-        { src: 'public/gifs/haters.gif', alt: 'Vista general de Haters Hunter' },
+        { src: asset('gifs/haters.gif'), alt: 'Vista general de Haters Hunter' },
       ],
     },
     {
@@ -157,10 +161,10 @@ export const portfolioData = {
         'Ofrecer una experiencia arcade fluida y visualmente clara en dispositivos Android con controles simples.',
       solution:
         'Programé la lógica de bloques, el sistema de sonido, las mecánicas centrales y efectos visuales de estela (Trails) para dar mejor feedback al jugador.',
-      coverGif: 'public/gifs/arkanoid1.gif',
+      coverGif: asset('gifs/arkanoid1.gif'),
       gifs: [
-        { src: 'public/gifs/arkanoid1.gif', alt: 'Gameplay de Blockbuster en Android' },
-        { src: 'public/gifs/arkanoid1.gif' },
+        { src: asset('gifs/arkanoid1.gif'), alt: 'Gameplay de Blockbuster en Android' },
+        { src: asset('gifs/arkanoid1.gif') },
       ],
     },
     {
