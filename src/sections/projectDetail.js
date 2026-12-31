@@ -1,7 +1,7 @@
 // Vista de detalle de un proyecto (#proyecto/<id>).
 // Muestra galería adaptable de GIFs, título, tags, rol, problema, solución y links si existen.
 
-export function renderProjectDetail(project) {
+export function renderProjectDetail(project, prevProject = null, nextProject = null) {
   if (!project) {
     return `
       <section class="container">
@@ -56,6 +56,16 @@ export function renderProjectDetail(project) {
       `
       : '';
 
+  const navHtml =
+    prevProject || nextProject
+      ? `
+        <nav class="detail-nav" aria-label="Navegación entre proyectos">
+          ${prevProject ? `<a href="#proyecto/${prevProject.id}" class="btn btn-secondary">← ${prevProject.title}</a>` : ''}
+          ${nextProject ? `<a href="#proyecto/${nextProject.id}" class="btn btn-secondary detail-nav-next">${nextProject.title} →</a>` : ''}
+        </nav>
+      `
+      : '';
+
   return `
     <section class="container">
       <div class="detail-back">
@@ -89,6 +99,8 @@ export function renderProjectDetail(project) {
 
         ${linksHtml}
       </article>
+
+      ${navHtml}
     </section>
   `;
 }

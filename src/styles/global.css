@@ -502,6 +502,19 @@ main > section:nth-child(5) {
   color: var(--text-main);
 }
 
+.detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.detail-nav-next {
+  margin-left: auto;
+}
+
 /* ===== Contacto ===== */
 .contact-layout {
   display: grid;

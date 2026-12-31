@@ -37,12 +37,18 @@ function renderHome() {
 }
 
 function renderDetail(projectId) {
-  const project = portfolioData.projects.find((item) => item.id === projectId);
+  const index = portfolioData.projects.findIndex((item) => item.id === projectId);
+  const project = index !== -1 ? portfolioData.projects[index] : null;
+  const prevProject = index > 0 ? portfolioData.projects[index - 1] : null;
+  const nextProject =
+    index !== -1 && index < portfolioData.projects.length - 1
+      ? portfolioData.projects[index + 1]
+      : null;
 
   app.innerHTML = `
     ${renderNavbar(portfolioData.brand)}
     <main>
-      ${renderProjectDetail(project)}
+      ${renderProjectDetail(project, prevProject, nextProject)}
     </main>
     <footer class="footer">
       <div class="container">
